@@ -12,8 +12,8 @@ const app = express();
 
 // Middleware
 const corsOptions = {
-  origin: 'http://localhost:3000', // Replace with your frontend URL in production
-  optionsSuccessStatus: 200
+  origin: process.env.CORS_ALLOWED_ORIGIN || 'http://localhost:3000',
+  optionsSuccessStatus: 200,
 };
 app.use(cors(corsOptions));
 app.use(express.json());
